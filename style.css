@@ -1,0 +1,204 @@
+*{box-sizing:border-box}
+body.sapUiBody{margin:0;background:#f5f6f8;color:#1d2d3e;font:14px "72",Arial,sans-serif}
+body>header,main>section,article>section,footer,#filters,.metrics button,.breakdown,.legend button,.bars button{display:flex;align-items:center;gap:12px;justify-content:space-between}
+body>header{height:54px;background:#263f57;color:white;padding:0 4%;font-size:17px;gap:20px}
+header>strong{background:linear-gradient(#10b5ee,#0873cb);clip-path:polygon(0 0,100% 0,72% 100%,0 100%);width:62px;font:bold italic 22px Arial;letter-spacing:-2px;padding:2px 4px}
+header>span,#remove{margin-right:auto}
+header>i,.metrics i{display:grid;place-items:center;border-radius:50%;background:#d1efff;color:#075aa9;font:15px Arial;width:34px;height:34px}
+body button:not(.sapMBtnBase),input,select{font:inherit}
+button{cursor:pointer}
+#help,#tabs>button,#actions>button:not(.sapMBtn),#all,#clear,footer>button,td>button,.bars button,.legend button,.metrics button{background:transparent;color:#0064d9;border:0;font-weight:600;padding:9px 13px;border-radius:8px}
+#help{color:white;border:1.5px solid;width:22px;height:22px;padding:0;border-radius:50%}
+#tabs{background:white;padding:0 4%;box-shadow:0 2px 4px #22354820}
+#tabs>button{height:48px;color:#364a5e;border-radius:0;margin-right:14px}
+#tabs>button.active{border-bottom:3px solid #0070e0;color:#0064d9}
+main{width:92%;max-width:1536px;margin:24px auto 48px}
+h1,h2{margin:0;font-weight:600}
+h1{font-size:28px}h2{font-size:18px}
+main>section{margin-bottom:20px;flex-wrap:wrap}
+#actions{display:flex;gap:10px}
+#actions>button:not(.sapMBtn){background:white;border:1px solid #b7c9db}
+#actions>button.primary,footer>button.primary{background:#0064d9;color:white;border-color:#0064d9}
+.metrics,.charts,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:18px}
+article,.metrics button{background:white;border-radius:14px;box-shadow:0 2px 6px #22354814,0 0 0 1px #22354809;overflow:hidden}
+.metrics button{padding:20px 24px;color:#455b70;text-align:left;font-size:15px;font-weight:normal}
+.metrics b,.ring b{display:block;font-size:34px;margin-top:6px;color:#1d2d3e}
+.k0{--fg:#0064d9;--bg:#e1efff}
+.k1{--fg:#a04b00;--bg:#fff0d5;--chart:#ed8b00}
+.k2{--fg:#107e46;--bg:#dbf6e7;--chart:#15996b}
+.k3{--fg:#bb1626;--bg:#ffe5e8;--chart:#e34d61}
+.metrics i{background:var(--bg);color:var(--fg);width:46px;height:46px;font-size:27px}
+.charts,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.charts article{padding:21px 24px}
+.breakdown,.bars{margin-top:16px;min-height:164px;justify-content:space-evenly}
+.ring{background:conic-gradient(#ed8b00 var(--a),#15996b var(--a) var(--b),#e34d61 var(--b));padding:19px;border-radius:50%;width:154px;height:154px;flex-shrink:0}
+.ring div{background:white;border-radius:50%;height:100%;display:grid;align-content:center;text-align:center;color:#546a80}
+.ring b{margin:0}
+.legend{width:52%}
+.legend button,.bars button{width:100%;color:#455b70;font-weight:400;padding:12px 8px}
+.legend strong{margin-left:auto;color:#1d2d3e}
+.legend em{background:var(--chart);width:11px;height:11px;border-radius:50%}
+.bars{display:flex;flex-direction:column}
+.bars button{display:grid;grid-template-columns:25% 1fr 24px;text-align:left;overflow-wrap:anywhere}
+.bars span,.bars em{display:block;border-radius:5px;height:16px;background:#edf2f8}
+.bars em{background:#1879df}
+.bars strong{text-align:right}
+article>section,#filters{padding:12px 22px}
+#filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:0 22px 20px;gap:14px}
+#filters label{display:grid;gap:5px;min-width:0;color:#455b70;font-size:13px}
+#filters :is(input,select){width:100%;min-width:0;height:38px;font-size:14px}
+#clear{justify-self:start}
+@media(max-width:1050px){#filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){#filters{grid-template-columns:1fr}}
+.scroll{overflow:auto}
+.scroll>table{border-collapse:collapse;width:100%;white-space:nowrap}
+.scroll>table :is(th,td){text-align:left;border-top:1px solid #e3e8ec;padding:12px 20px}
+.scroll>table th{background:#f7f9fb;color:#465b70}
+td>button{padding:0}
+small{display:block;margin-top:4px;color:#566e84}
+mark{border-radius:6px;padding:4px 9px;background:var(--bg);color:var(--fg);font-weight:600}
+.metrics button:hover,.bars button:hover,.legend button:hover,tr[data-id]:hover,#all:hover,#clear:hover{cursor:pointer;background:#eff6ff}
+dialog{border:none;color:inherit;width:min(600px,96vw);border-radius:16px;padding:24px;box-shadow:0 14px 60px #15294340}
+dialog::backdrop{background:#15294366}
+#fields{margin:24px 0;line-height:1.5}
+dialog input,dialog select,#filters :is(input,select){border:1px solid #8095a8;background:white;color:inherit;border-radius:6px;padding:8px}
+dialog input,dialog select{display:block;width:100%;margin-top:4px}
+dialog p,#remove{color:#b00}
+footer{justify-content:flex-end}
+[hidden]{display:none!important}
+@media(max-width:1000px){.metrics{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
+@media(max-width:530px){.metrics button{padding:14px}.metrics i{display:none}.charts article{padding:16px}.breakdown{flex-direction:column}.legend{width:100%}.grid{grid-template-columns:1fr}body>header{gap:10px;font-size:15px}.metrics,.charts{gap:10px}#filters>*{width:100%}}
+#choose{border:1px solid #b7c9db;background:white;color:#0064d9;border-radius:8px;padding:8px 14px}
+#choose:hover,.chooser label:hover{background:#eff6ff}
+.chooser label{display:flex;align-items:center;gap:10px;padding:7px;cursor:pointer;border-radius:6px}
+.chooser input{width:18px;height:18px;margin:0;accent-color:#0064d9}
+dl.grid{margin-top:20px;overflow-wrap:anywhere}
+dt{color:#546a80;font-size:13px}
+dd{margin:2px 0;font-weight:600}
+#results th,#results td,#results .sapMText,#results .sapMObjStatus{white-space:nowrap}
+#results>table :is(th,td){padding:12px}
+#results>table td:nth-child(2){color:#0064d9;font-weight:600}
+.criterion{display:grid;gap:5px;min-width:0;color:#455b70;font-size:13px}
+#filters .criterion button{position:relative;text-align:left;border:1px solid #8095a8;background:white;color:#1d2d3e;border-radius:6px;min-width:0;height:38px;padding:0 28px 0 9px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.criterion button:after{content:"";position:absolute;right:12px;top:13px;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#filters .criterion button:is(.applied,:hover){border-color:#0064d9;background:#edf6ff;color:#0057b8}
+.selectionTools{display:flex;align-items:center;justify-content:space-between;margin:10px 0;color:#455b70}
+#clearValues{color:#0064d9;border:0;background:none;padding:8px}
+.valueList{max-height:42vh;overflow:auto;overflow-wrap:anywhere}
+.valueList input{flex-shrink:0}
+.valueList label:has(:checked){background:#edf6ff}
+.dateInputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dateInputs input{min-width:0}
+.calendar button{border:0;border-radius:7px;background:white;color:#0064d9;padding:6px 9px;font-weight:600}
+.calendar button:hover{background:#e4f1ff}
+#shortcuts,.monthBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.monthBar{border-top:1px solid #dce3eb;padding-top:6px;font-size:17px}
+.monthBar button{font-size:23px;padding:2px 14px}
+:is(#days,#recentDays){display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:3px}
+:is(#days,#recentDays)>span,.dateHint{font-size:13px;color:#546a80}
+:is(#days,#recentDays) button{height:36px;color:#1d2d3e;position:relative}
+:is(#days,#recentDays) .within{background:#e1efff;border-radius:0}
+:is(#days,#recentDays) .edge{background:#0064d9;color:white;border-radius:7px}
+:is(#days,#recentDays) .crDot{pointer-events:none;position:absolute;bottom:2px;left:calc(50% - 3.5px);width:7px;height:7px;border-radius:50%;background:#0064d9}
+:is(#days,#recentDays) .edge .crDot{background:white}
+.dateHint{margin:10px 0 4px}
+.dateHint span{color:#0064d9}
+#filters #filter3{white-space:normal;line-height:16px;font-size:13px;padding-block:2px}
+:is(#days,#recentDays) .crTip{display:none}
+:is(#days,#recentDays) button:is(:hover,:focus-visible) .crTip{
+  display:block;position:absolute;bottom:calc(100% + 4px);
+  left:var(--tip-left,50%);right:var(--tip-right,auto);
+  transform:translateX(var(--tip-offset,-50%));z-index:2;pointer-events:none;
+  width:max-content;max-width:calc(90vw - 48px);white-space:pre-line;overflow-wrap:anywhere;
+  padding:7px 12px;border-radius:7px;background:#1d2d3e;color:white;
+  font-size:13px;line-height:1.5;box-shadow:0 3px 9px #15294333
+}
+/* Anchor edge columns inward, independent of hover/focus selector specificity. */
+:is(#days,#recentDays) button:is(:nth-child(7n+1),:nth-child(7n+2)){--tip-left:0%;--tip-offset:0%}
+:is(#days,#recentDays) button:is(:nth-child(7n+6),:nth-child(7n)){--tip-left:auto;--tip-right:0;--tip-offset:0%}
+:is(#days,#recentDays):has(button:hover) button:focus-visible:not(:hover) .crTip{display:none}
+body #theme{background:transparent;border:none;color:white;font:24px/1 Arial;width:32px;height:32px;border-radius:7px;padding:0}
+#theme:hover{background:#ffffff24}
+:is(#days,#recentDays) button[aria-current=date]{outline:2px solid #1879df;outline-offset:-2px}
+@media(max-width:410px){body>header{gap:6px;font-size:14px}header>i{display:none}}
+.crDark{color-scheme:dark;--panel:#1d2d3e;--ink:#eef4fa;--muted:#bdccda;--link:#89caff;--hover:#254866;--line:#536b80}
+.crDark body.sapUiBody{background:#121c27;color:var(--ink)}
+.crDark body>header{background:#172636}
+.crDark :is(article,dialog,.metrics button,.ring div,.calendar button),.crDark #tabs,.crDark #choose,.crDark #actions>button:not(.sapMBtn):not(.primary){background:var(--panel);color:var(--ink);border-color:var(--line)}
+.crDark :is(.metrics b,.ring b,.legend strong,.bars strong),.crDark :is(#days,#recentDays) button{color:var(--ink)}
+.crDark :is(.legend button,.bars button,.ring div,.selectionTools,.criterion,dt,.dateHint,small),.crDark #filters label,.crDark :is(#days,#recentDays)>span,.crDark #tabs>button{color:var(--muted)}
+.crDark :is(dialog input,dialog select),.crDark #filters :is(input,select,.criterion button){background:#132435;color:var(--ink);border-color:#68849d}
+.crDark :is(#all,#clear,#clearValues,#choose,#cancel,.calendar button,.dateHint span,dialog a),.crDark #tabs>button.active,.crDark #results>table td:nth-child(2),.crDark #actions>button:not(.sapMBtn):not(.primary){color:var(--link)}
+.crDark #tabs>button.active{border-color:var(--link)}
+.crDark .scroll>table th,.crDark .bars span{background:#2a4055;color:var(--ink)}
+.crDark .scroll>table :is(th,td),.crDark .monthBar{border-color:var(--line)}
+.crDark :is(.metrics button,.bars button,.legend button,tr[data-id],.chooser label,.calendar button,#clear,#all,#choose):hover,.crDark .valueList label:has(:checked),.crDark #filters .criterion button:is(.applied,:hover),.crDark :is(#days,#recentDays) .within{background:var(--hover);color:var(--ink)}
+.crDark :is(#days,#recentDays) button.edge{background:#91caff;color:#08233c}
+.crDark :is(#days,#recentDays) .crDot{background:var(--link)}
+.crDark :is(#days,#recentDays) .edge .crDot{background:#08233c}
+.crDark :is(#days,#recentDays) button:is(:hover,:focus-visible) .crTip{background:#e8f3ff;color:#12283c}
+.crDark #remove,.crDark dialog p{color:#ff9ba4}
+.crDark .k0{--bg:#123f64;--fg:#9bd4ff}
+.crDark .k1{--bg:#553615;--fg:#ffc074}
+.crDark .k2{--bg:#124534;--fg:#8be5ba}
+.crDark .k3{--bg:#572733;--fg:#ffabb9}
+dialog:has(#recentPanel:not([hidden])){width:min(900px,96vw)}
+.monthPair:has(#recentPanel:not([hidden])){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.monthPair .monthBar{height:44px}
+#recentPanel .monthBar{justify-content:center}
+@media(max-width:710px){.monthPair:has(#recentPanel:not([hidden])){grid-template-columns:1fr;gap:0}}
+footer{flex-wrap:wrap}
+@media(max-width:440px){footer{gap:5px}footer>button{padding:9px 7px}}
+article>section{flex-wrap:wrap}
+#heading{margin-right:auto}
+#copySelected{border:1px solid currentColor;border-radius:8px;background:transparent;color:#0064d9;padding:8px 14px;font-weight:600}
+.crDark #copySelected{color:var(--link)}
+#copySelected:disabled{opacity:.5;cursor:default}
+#copySelected:enabled:hover{background:#1879df20}
+#results>table input[type=radio]{width:17px;height:17px;accent-color:#0064d9;cursor:pointer}
+#results>table tr:has(input:checked){background:#1879df20}
+#results .sortHeading{padding:4px 0;background:none;color:#005bbf;font-weight:600}
+.crDark #results .sortHeading{color:var(--link)}
+#results .sortHeading:hover{text-decoration:underline}
+
+#actions>button:is(#upload,#create),article #choose,article #copySelected{
+  display:inline-grid;place-items:center;width:36px;height:36px;padding:0
+}
+#tableActions{display:flex;align-items:center;gap:10px}
+footer>button.iconAction{display:inline-grid;place-items:center;padding:0;width:36px;height:36px;font-size:18px}
+footer>button.iconAction:not(.primary):hover{background:#1879df20}
+footer>#remove.iconAction:hover{background:#d5203020}
+footer>button.iconAction.primary:hover{background:#0053b7}
+#monthly{margin-bottom:18px;padding:20px 24px;--track:#edf2f8;--caption:#455b70}
+#monthly section{padding:0;gap:16px}
+.monthControls,#monthLegend,#monthLegend span{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.monthControls label,.monthNote,#monthLegend{color:var(--caption);font-size:13px}
+.monthControls select{margin-left:7px;border:1px solid #8095a8;border-radius:6px;background:transparent;color:inherit;padding:6px;max-width:150px}
+#monthLegend{margin:16px 0;gap:12px 22px}
+#monthLegend span{gap:6px}
+#monthLegend i{width:11px;height:11px;border-radius:3px}
+#monthPlot{display:flex;width:fit-content;max-width:100%;margin-inline:auto;overflow-x:auto;padding:26px 0 8px;--height:210px;--line:#dce5ed;--surface:white}
+.crAxis,.crGrid,.crStack{position:relative;height:var(--height)}
+.crAxis{position:sticky;left:0;flex:0 0 40px;background:var(--surface);z-index:2}
+.crAxis span{position:absolute;right:10px;transform:translateY(50%);color:var(--caption);font-size:12px}
+.crGroups{display:flex;position:relative;flex:0 0 max-content}
+.crGrid{position:absolute;inset:0;pointer-events:none}
+.crGrid i{position:absolute;width:100%;border-bottom:1px solid var(--line)}
+.monthGroup{text-align:center;padding:0 10px;min-width:106px}
+.monthGroup+.monthGroup{border-left:1px dashed var(--line)}
+.monthColumns{display:flex;justify-content:center;gap:3px}
+.crColumn{width:26px;flex:none}
+.crStack{display:flex;flex-direction:column-reverse;align-items:center}
+.crStack button{width:100%;max-width:100%;flex:none;border:none;padding:0;min-height:2px;overflow:hidden;color:#fff;text-shadow:0 1px 3px #0009}
+.crStack button:last-of-type{border-radius:3px 3px 0 0}
+.crStack button:first-child:last-of-type{font-size:0}
+.crStack button:is(:hover,:focus-visible){filter:brightness(.83);outline:2px solid currentColor;outline-offset:-3px}
+.crStack b{flex:none;line-height:24px}
+.crColumn>span{display:block;color:var(--caption);width:76px;line-height:26px;margin:30px 0 30px -25px;transform:rotate(-90deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.monthGroup time{display:block;background:var(--track);padding:5px;border-radius:6px;white-space:nowrap}
+.monthGroup time span{display:block;color:var(--caption);font-size:12px;margin-top:2px}
+.monthNote{margin-top:12px}
+.crDark #monthly{--track:#2a4055;--caption:var(--muted)}
+.crDark #monthPlot{--line:#405568;--surface:#1d2d3e}
+@media(max-width:530px){#monthly{padding:16px}}

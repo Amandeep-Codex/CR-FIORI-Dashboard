@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Change Requests</title>
+<script async id="sap-ui-bootstrap" src="https://sdk.openui5.org/resources/sap-ui-core.js" data-sap-ui-theme="sap_horizon" data-sap-ui-libs="sap.m" data-sap-ui-async="true"></script>
+<link rel="stylesheet" href="style.css"></head>
+<body class="sapUiBody sapUiSizeCompact">
+<header><strong> SAP </strong> <b>Change Requests</b><span></span><button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button><button id="help" aria-label="Help">?</button><i>AS</i></header>
+<nav id="tabs"><button data-tab="0">Dashboard</button><button data-tab="1">Request List</button></nav>
+<main>
+<section><h1></h1><div id="actions"><button id="upload" aria-label="Upload Excel" title="Upload Excel"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg></button> <button class="primary" id="create" aria-label="Create Request" title="Create Request"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></button></div></section>
+<div id="overview"></div>
+<article id="monthly">
+  <section><h2>Monthly Change Requests by CR Type</h2>
+    <div class="monthControls">
+      <label>CR Type<select id="monthType"></select></label>
+      <label>Status<select id="monthStatus"></select></label>
+    </div>
+  </section>
+  <div id="monthLegend"></div>
+  <div id="monthPlot" aria-live="polite"></div>
+  <div class="monthNote">Bars show requests created each month, split by current status. Select a segment to view the requests.</div>
+</article>
+<article><section><h2 id="heading"></h2><div id="tableActions"><button id="copySelected" type="button" disabled aria-label="Copy CR" title="Copy CR"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button><button hidden id="choose" aria-label="Columns" title="Columns"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16M15 4v16"/></svg></button></div><button id="all">View All →</button></section>
+<div id="filters">
+  <label>Search<input id="search" type="search" placeholder="Search requests…"></label>
+  <div class="criterion">Status<button type="button" id="filter5" aria-haspopup="dialog">All</button></div>
+  <div class="criterion">Object Type<button type="button" id="filter6" aria-haspopup="dialog">All</button></div>
+  <div class="criterion">CR Type<button type="button" id="filter0" aria-haspopup="dialog">All</button></div>
+  <div class="criterion">Object Number<button type="button" id="filter7" aria-haspopup="dialog">All</button></div>
+  <div class="criterion">Requested By<button type="button" id="filter8" aria-haspopup="dialog">All</button></div>
+  <div class="criterion">Approved By<button type="button" id="filter9" aria-haspopup="dialog">All</button></div>
+  <div class="criterion">Creation Date<button type="button" id="filter3" aria-haspopup="dialog">All</button></div>
+  <button id="clear">Reset</button>
+</div>
+<div class="scroll" id="results"><table><thead></thead><tbody></tbody></table></div></article>
+</main>
+<input hidden type="file" accept=".xlsx" id="file">
+<dialog><form><h2></h2><div id="fields"></div><p role="alert"></p><footer><button type="button" id="remove">Delete</button><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></footer></form></dialog>
+<script src="sample.js"></script><script src="excel.js"></script><script src="calendar.js"></script><script src="app.js"></script>
+</body></html>
